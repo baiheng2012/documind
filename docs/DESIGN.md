@@ -73,6 +73,7 @@ ai-service 不对公网开放，只接受 platform-api 的调用。
 | POST /api/v1/tenants | 注册租户和首个管理员 | 公开 |
 | POST /api/v1/auth/login | 登录，返回 JWT | 公开 |
 | POST /api/v1/users | 添加用户 | ADMIN |
+| GET /api/v1/users | 列出本租户用户 | ADMIN |
 | POST /api/v1/documents | 上传文档，返回 202 | 登录用户 |
 | GET /api/v1/documents | 分页列出可见文档 | 登录用户 |
 | GET /api/v1/documents/{id} | 查看详情和状态 | 有访问权 |

@@ -16,6 +16,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
     }
 
+    @ExceptionHandler(InvalidCredentialsException.class)
+    ProblemDetail handleInvalidCredentials(InvalidCredentialsException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
+    }
+
     /** Covers concurrent requests that pass the existence check at the same time. */
     @ExceptionHandler(DataIntegrityViolationException.class)
     ProblemDetail handleDataConflict(DataIntegrityViolationException ex) {
