@@ -1,5 +1,6 @@
 package com.documind.platform.user;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -16,4 +17,7 @@ public interface UserRepository extends JpaRepository<AppUser, UUID> {
 
     /** Lists the users of one tenant only. */
     List<AppUser> findAllByTenantIdOrderByEmail(UUID tenantId);
+
+    /** Counts how many of the given ids belong to the tenant. */
+    long countByTenantIdAndIdIn(UUID tenantId, Collection<UUID> ids);
 }
